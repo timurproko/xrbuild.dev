@@ -100,7 +100,8 @@ export async function checkSite(site) {
   if (inventory.version !== 1 || !Array.isArray(inventory.publications) || new Set(inventory.publications.map((p) => p.id)).size !== inventory.publications.length || new Set(inventory.publications.map((p) => p.slug)).size !== inventory.publications.length)
     throw new Error('invalid publication inventory');
   for (const item of inventory.publications) {
-    if (!uuid.test(item.id) || !slugPattern.test(item.slug) || !/^[a-f0-9]{64}$/.test(item.contentHash) || !/^[a-f0-9]{64}$/.test(item.indexHash) || !Number.isFinite(item.publishedMs)) throw new Error('invalid publication record');
+    // The empty slug owns apps/ itself; named routes must remain single safe segments.
+    if (!uuid.test(item.id) || typeof item.slug !== 'string' || (item.slug !== '' && !slugPattern.test(item.slug)) || !/^[a-f0-9]{64}$/.test(item.contentHash) || !/^[a-f0-9]{64}$/.test(item.indexHash) || !Number.isFinite(item.publishedMs)) throw new Error('invalid publication record');
     const marker = await json(path.join(site, 'apps', item.slug, '.xrb-publication.json'));
     if (marker.id !== item.id || marker.slug !== item.slug || marker.contentHash !== item.contentHash || marker.indexHash !== item.indexHash) throw new Error(`route marker mismatch: ${item.slug}`);
     if (sha(await fs.readFile(path.join(site, 'apps', item.slug, 'index.html'))) !== item.indexHash) throw new Error(`route index mismatch: ${item.slug}`);
