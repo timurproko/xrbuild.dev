@@ -1,33 +1,9 @@
-name: Landing checks
+name: CI
 
 on:
   pull_request:
-    paths:
-      - site/**
-      - scripts/site.mjs
-      - scripts/site.test.mjs
-      - docs/index.html
-      - docs/favicon*
-      - docs/apple-touch-icon.png
-      - docs/android-chrome-*.png
-      - docs/site.webmanifest
-      - docs/assets/landing/**
-      - docs/assets/social/**
-      - .github/workflows/landing-checks.yml
   push:
     branches: [main]
-    paths:
-      - site/**
-      - scripts/site.mjs
-      - scripts/site.test.mjs
-      - docs/index.html
-      - docs/favicon*
-      - docs/apple-touch-icon.png
-      - docs/android-chrome-*.png
-      - docs/site.webmanifest
-      - docs/assets/landing/**
-      - docs/assets/social/**
-      - .github/workflows/landing-checks.yml
 
 permissions:
   contents: read
@@ -64,3 +40,28 @@ jobs:
           node scripts/site.mjs
           node --test scripts/site.test.mjs
           git diff --exit-code -- docs site/landing-output.json
+
+  site-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/*.test.mjs
+
+  required:
+    name: CI required
+    if: ${{ always() }}
+    needs: [landing, site-tests]
+    runs-on: ubuntu-latest
+    env:
+      LANDING_RESULT: ${{ needs.landing.result }}
+      PUBLICATION_RESULT: ${{ needs.site-tests.result }}
+    steps:
+      - name: Require all checks to succeed
+        run: |
+          test "$LANDING_RESULT" = success
+          test "$PUBLICATION_RESULT" = success
