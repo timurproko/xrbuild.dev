@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import { test } from 'node:test';
 
 const root = new URL('../', import.meta.url);
-const read = (file) => fs.readFile(new URL(file, root), 'utf8');
+const read = async (file) => (await fs.readFile(new URL(file, root), 'utf8')).replace(/\r\n?/g, '\n');
 const ci = await read('.github/workflows/ci.yml');
 const delivery = await read('.github/workflows/delivery.yml');
 const review = await read('.github/workflows/review-labels.yml');
