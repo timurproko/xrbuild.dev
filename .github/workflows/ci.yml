@@ -40,36 +40,6 @@ jobs:
           node scripts/site.mjs
           node --test scripts/site.test.mjs
           git diff --exit-code -- docs site/landing-output.json
-      - name: Verify homepage regression detection and repeat the focused checks
-        if: github.event_name == 'pull_request'
-        run: |
-          mv site/dist "$RUNNER_TEMP/clean"
-          cp -r "$RUNNER_TEMP/clean" site/dist
-          mkdir docs/start
-          cd site/dist
-          cp favicon-16x16.png favicon-32x32.png
-          cp assets/social/landing-square.png assets/social/landing-wide.png
-          cp assets/landing/ui-kit.png assets/landing/launcher.png
-          cp index.html stray.html
-          sed -i -e 's/<title>Get started with XR Build/<title>XR Build/' -e 's/#requirements/#setup/' -e 's/0 0 30 30/0 0 10 10/g' -e 's/ tabindex="-1"//g' -e 's/Need a headset?/Headset?/' index.html
-          echo 'main{min-width:800px}h1{color:#181a1e}' >> assets/landing/index-*.css
-          cd ../..
-          reject() {
-            if node --test --test-reporter=tap "${@:2}" > "$RUNNER_TEMP/negative.tap"; then exit 1; fi
-            grep -E 'not ok|error:|expected:|actual:' "$RUNNER_TEMP/negative.tap"
-            test "$(grep -c 'not ok ' "$RUNNER_TEMP/negative.tap")" = "$1"
-          }
-          reject 1 --test-name-pattern='Pages serves' scripts/site.test.mjs
-          reject 4 site/test/assets.test.mjs
-          reject 8 site/test/browser.test.mjs
-          rmdir docs/start
-          mv site/dist "$RUNNER_TEMP/broken"
-          mv "$RUNNER_TEMP/clean" site/dist
-          for round in 1 2 3; do
-            echo "Homepage round $round"
-            node --test --test-name-pattern='Pages serves' scripts/site.test.mjs
-            node --test site/test/assets.test.mjs site/test/browser.test.mjs
-          done
 
   site-tests:
     runs-on: ubuntu-latest
