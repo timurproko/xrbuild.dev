@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { checkSite, updateLanding } from './site.mjs';
+import { checkSite, reserved, updateLanding } from './site.mjs';
 
 const source = path.resolve(import.meta.dirname, '..');
 const landing = '<!doctype html><title>fixture landing</title>';
@@ -32,14 +32,16 @@ async function fixture(t, { rootPublication = false } = {}) {
   return { root, docs, dist, slug };
 }
 
-test('repository commits the complete branch-served site and keeps landing source separate', async () => {
-  await fs.access(path.join(source, 'docs', 'index.html'));
-  await fs.access(path.join(source, 'site', 'landing-output.json'));
-  await fs.access(path.join(source, 'site', 'src', 'index.html'));
+test('Pages serves the homepage at the root and keeps publication paths out of its manifest', async () => {
+  await fs.access(path.join(source, 'site', 'start', 'index.html'));
+  await assert.rejects(fs.access(path.join(source, 'docs', 'start')), { code: 'ENOENT' });
   await assert.rejects(fs.access(path.join(source, 'projects')));
   const manifest = JSON.parse(await fs.readFile(path.join(source, 'site', 'landing-output.json'), 'utf8'));
   assert.equal(manifest.version, 1); assert.ok(manifest.files.includes('index.html'));
-  for (const file of manifest.files) assert.ok(await fs.stat(path.join(source, 'docs', ...file.split('/'))));
+  for (const file of manifest.files) {
+    assert.ok(!reserved.has(file.split('/')[0]), file);
+    assert.ok((await fs.stat(path.join(source, 'docs', file))).isFile(), file);
+  }
 });
 
 test('landing update replaces only recorded output and preserves publication state', async (t) => {

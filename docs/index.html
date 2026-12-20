@@ -2,49 +2,111 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b0c0e">
-  <meta name="description" content="Create and publish interactive experiences for screens and headsets.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0d">
+  <title>Get started with XR Build</title>
+  <meta name="description" content="Try a 3D app in your browser. Build your own for screens and headsets with three.js.">
   <link rel="canonical" href="https://xrbuild.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="XR Build">
-  <meta property="og:title" content="XR Build — Build beyond the screen">
-  <meta property="og:description" content="Create and publish interactive experiences for screens and headsets.">
+  <meta property="og:title" content="Get started with XR Build">
+  <meta property="og:description" content="Try a 3D app in your browser. Build your own for screens and headsets with three.js.">
   <meta property="og:url" content="https://xrbuild.dev/">
   <meta property="og:image" content="https://xrbuild.dev/assets/social/landing-wide.png">
   <meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1260">
-  <meta property="og:image:alt" content="XR Build — Build beyond the screen. Studio-lit eyewear against a dark background.">
+  <meta property="og:image:alt" content="XR Build examples: the app launcher and UI Kit.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="XR Build — Build beyond the screen">
-  <meta name="twitter:description" content="Create and publish interactive experiences for screens and headsets.">
+  <meta name="twitter:title" content="Get started with XR Build">
+  <meta name="twitter:description" content="Try a 3D app in your browser. Build your own for screens and headsets with three.js.">
   <meta name="twitter:image" content="https://xrbuild.dev/assets/social/landing-wide.png">
-  <title>XR Build — Build beyond the screen</title>
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <link rel="preload" href="/assets/landing/fonts/space-grotesk-variable.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="/assets/landing/fonts/archivo-black.ttf" as="font" type="font/ttf" crossorigin>
-  <script>document.documentElement.classList.add('js');document.addEventListener('DOMContentLoaded',()=>{document.fonts.ready.then(()=>document.documentElement.classList.add('reveal-ready'));});</script>
-  <script type="module" crossorigin src="/assets/landing/index-DiPjI0sy.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/landing/index-BbFYgoVV.css">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="./favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="preload" href="./assets/landing/fonts/space-grotesk-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/landing/fonts/archivo-black.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" crossorigin href="./assets/landing/index-EAELp4DM.css">
 </head>
-<body>
-  <main class="hero" aria-labelledby="hero-title">
-    <div class="scene-stage" aria-hidden="true">
-      <picture class="scene-still"><source media="(max-aspect-ratio: 19/20)" srcset="/assets/landing/still-mobile.png"><img src="/assets/landing/still-desktop.png" alt="" width="1440" height="900"></picture>
+<body id="top">
+  <header>
+    <a class="brand" href="#top" aria-label="XR Build, back to top"><b>XR</b> BUILD</a>
+    <nav aria-label="Main">
+      <a href="#examples">Examples</a>
+      <a href="#guides">Guides</a>
+      <a class="github" href="https://github.com/timurproko/xrbuild">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Get started with XR Build</h1>
+      <p>Try a 3D app in your browser. Build your own for screens and headsets with three.js.</p>
     </div>
-    <div class="grade" aria-hidden="true"></div>
-    <div class="topbar">
-      <a class="brand" href="/" aria-label="XR Build home"><span class="brand-xr">XR</span><span class="brand-build">BUILD</span></a>
-    </div>
-    <div class="hero-copy">
-      <h1 id="hero-title"><span class="title-line prism"><span class="title-line-inner">Build beyond</span></span><span class="title-line accent"><span class="title-line-inner">the screen</span></span></h1>
-      <p>Create and publish interactive experiences for screens and headsets.</p>
-    </div>
-    <span class="sr-only">Eyewear visual-study geometry by Eric Chadwick / Darmstadt Graphics Group, adapted under CC BY 4.0. Studio environment by Sergej Majboroda / Poly Haven, CC0. This artwork does not depict an XR Build hardware product. <a href="/assets/landing/model-license.txt">Model sources and license notices</a>.</span>
+    <section id="examples" tabindex="-1" aria-labelledby="examples-title">
+      <div class="label">
+        <div>
+          <h2 id="examples-title">Examples</h2>
+          <p>No installation</p>
+        </div>
+        <details>
+          <summary>Need a headset?</summary>
+          <p>No. You can try the UI Kit with just a mouse.</p>
+        </details>
+      </div>
+      <article>
+        <img src="./assets/landing/launcher.png" width="512" height="512" alt="XR Build’s silver and blue launcher rocket">
+        <h3>App launcher</h3>
+        <p>Browse XR Build apps and pick one to run.</p>
+        <a href="https://xrbuild.dev/apps/">Open launcher</a>
+      </article>
+      <article>
+        <img src="./assets/landing/ui-kit.png" width="512" height="512" alt="The UI Kit’s faceted robot with blue eyes">
+        <h3>UI Kit</h3>
+        <p>Press a 3D button, drag a slider or turn a dial.</p>
+        <a href="https://xrbuild.dev/apps/ui-kit/">Try UI Kit</a>
+      </article>
+    </section>
+    <section id="guides" tabindex="-1" aria-labelledby="guides-title">
+      <div class="label">
+        <div>
+          <h2 id="guides-title">Guides</h2>
+          <p>For developers</p>
+        </div>
+        <details>
+          <summary>What is WebXR?</summary>
+          <p>It lets web apps use virtual or augmented reality on compatible devices.</p>
+        </details>
+      </div>
+      <article>
+        <svg viewBox="0 0 30 30" aria-hidden="true">
+          <rect x="2" y="4.5" width="26" height="17.5" rx="2.8"/>
+          <path d="M15 22v4.5m-6 0h12"/>
+          <path stroke="#a9c5ff" d="m7.5 10 3.5 3.4-3.5 3.4m6.5 0h6"/>
+        </svg>
+        <h3>Windows setup</h3>
+        <p>Start with Windows 11 x64, Node.js 22+ and pnpm 9.</p>
+        <a href="https://github.com/timurproko/xrbuild#requirements" aria-label="Requirements for Windows setup">Requirements</a>
+      </article>
+      <article>
+        <svg viewBox="0 0 30 30" aria-hidden="true">
+          <path d="m15 2 11.5 6.5v13L15 28 3.5 21.5v-13L15 2Zm0 13v13M3.5 8.5 15 15l11.5-6.5"/>
+          <path stroke="#a9c5ff" d="m9.25 5.25 11.5 6.5v6.5"/>
+        </svg>
+        <h3>UI components</h3>
+        <p>Add a button or slider to a three.js scene.</p>
+        <a href="https://github.com/timurproko/xrbuild/tree/main/packages/ui-kit" aria-label="See code for UI components">See code</a>
+      </article>
+      <article>
+        <svg viewBox="0 0 30 30" aria-hidden="true">
+          <path d="M8 23H7A6 6 0 0 1 6 11a9 9 0 0 1 17.6-1A6.6 6.6 0 0 1 23 23h-1"/>
+          <path stroke="#a9c5ff" d="M15 27V13m-5.2 5.2 5.2-5.3 5.2 5.3"/>
+        </svg>
+        <h3>WebXR publishing</h3>
+        <p>Test locally before you share an HTTPS link.</p>
+        <a href="https://github.com/timurproko/xrbuild/tree/main/embedded/plugins/publisher-webxr" aria-label="Read guide to WebXR publishing">Read guide</a>
+      </article>
+    </section>
   </main>
 </body>
 </html>
