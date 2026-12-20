@@ -5,8 +5,7 @@ import { createServer } from 'vite';
 
 const root = path.resolve(import.meta.dirname, '..');
 const publicDir = path.join(root, 'public');
-const output = path.join(publicDir, 'assets', 'landing');
-const mark = await fs.readFile(path.join(root, 'src', 'mark.svg'), 'utf8');
+const mark = await fs.readFile(path.join(root, 'start', 'mark.svg'), 'utf8');
 const dataUrl = `data:image/svg+xml;base64,${Buffer.from(mark).toString('base64')}`;
 
 function ico(images) {
@@ -25,9 +24,7 @@ function ico(images) {
 }
 
 async function main() {
-  await fs.mkdir(output, { recursive: true });
   await fs.mkdir(path.join(publicDir, 'assets', 'social'), { recursive: true });
-  await fs.copyFile(path.join(root, 'src', 'assets', 'model-license.txt'), path.join(output, 'model-license.txt'));
   let browser, server;
   try {
     browser = await launchBrowser();
@@ -44,16 +41,14 @@ async function main() {
     await fs.writeFile(path.join(publicDir, 'favicon.ico'), ico([16, 32, 48].map(size => ({ size, bytes: icons.get(size) }))));
     await fs.writeFile(path.join(publicDir, 'site.webmanifest'), JSON.stringify({
       name: 'XR Build', short_name: 'XR',
-      icons: [192, 512].map(size => ({ src: `/android-chrome-${size}x${size}.png`, sizes: `${size}x${size}`, type: 'image/png' })),
-      theme_color: '#0b0c0e', background_color: '#0b0c0e', display: 'browser',
+      icons: [192, 512].map(size => ({ src: `./android-chrome-${size}x${size}.png`, sizes: `${size}x${size}`, type: 'image/png' })),
+      theme_color: '#0a0b0d', background_color: '#0a0b0d', display: 'browser',
     }, null, 2) + '\n');
 
     server = await createServer({ configFile: path.join(root, 'vite.config.mjs'), server: { host: '127.0.0.1', port: 0, strictPort: false }, logLevel: 'error' });
     await server.listen();
     const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
     for (const spec of [
-      { width: 1440, height: 900, scale: 1, file: path.join(output, 'still-desktop.png'), canvas: true },
-      { width: 390, height: 844, scale: 1, file: path.join(output, 'still-mobile.png'), canvas: true },
       { width: 1200, height: 630, scale: 2, file: path.join(publicDir, 'assets/social/landing-wide.png') },
       { width: 1080, height: 1080, scale: 1, file: path.join(publicDir, 'assets/social/landing-square.png') },
     ]) {
@@ -64,20 +59,15 @@ async function main() {
         const url = route.request().url();
         return url.startsWith(origin) || url.startsWith('data:') ? route.continue() : route.abort();
       });
-      await page.goto(`${origin}/?capture=1`, { waitUntil: 'networkidle' });
-      await page.waitForSelector('.scene-stage[data-state="ready"]', { timeout: 45000 });
-      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-      if (spec.canvas) {
-        const png = await page.locator('canvas').evaluate(canvas => canvas.toDataURL('image/png').split(',')[1]);
-        await fs.writeFile(spec.file, Buffer.from(png, 'base64'));
-      } else {
-        await page.addStyleTag({ content: '.hero { min-height: 100svh; }' });
-        await page.screenshot({ path: spec.file, type: 'png' });
-      }
+      await page.goto(origin);
+      await page.evaluate(() => document.fonts.ready);
+      // The wide link preview fits the intro and examples; don't crop through the guides.
+      if (spec.width > spec.height) await page.addStyleTag({ content: '#guides { display: none; }' });
+      await page.screenshot({ path: spec.file });
       await page.close();
       console.log(`Generated ${path.relative(publicDir, spec.file)}`);
     }
-    console.log('Generated XR icon set, manifest, matching 3D fallback stills and social previews.');
+    console.log('Generated XR icon set, manifest, and homepage previews.');
   } finally {
     await browser?.close();
     await server?.close();

@@ -1,34 +1,29 @@
-# Landing page source
+# XR Build homepage
 
-The single-screen XR Build hero: text-only wordmark, headline and subtitle, a licensed eyewear visual under studio light, a slight ambient rotation and a gentle lean toward the pointer. It is a plain static site with no dependency on the private tooling that publishes apps.
+`start/` is the source for **https://xrbuild.dev/**, not a separate route. The homepage links to the app launcher, UI Kit and developer guides. Native links and disclosures work without scripts, WebGL or a headset.
 
-## Layout
+## Build and preview
 
-- `src/` — page, styles, renderer, studio environment loader and the initials mark.
-- `src/assets/` — pinned licensed eyewear mesh, studio HDR and the source/attribution notice.
-- `public/` — locally served fonts with their licenses, the generated favicon family, same-scene stills and social images. These are committed; regenerate them with `npm run assets` after a visual change.
-- `scripts/` — offline asset rendering and the local browser helper.
-- `test/` — output/identity assertions and production-build browser checks.
-- `dist/` — ignored build output.
-
-## Commands
+From `site/` with Node.js 22 or later:
 
 ```
-npm ci                 # once
-npm run dev            # 127.0.0.1:5190
-npm run build          # dist/
-npm run build:docs     # build and safely update landing-owned files in ../docs/
-npm test               # output and identity checks (needs dist/)
-npm run test:browser   # production-build checks in a headless browser
-npm run assets         # regenerate icons, stills and social images
+npm ci
+npm run dev            # local source at 127.0.0.1:5190
+npm run assets         # refresh icons, web manifest and social images after a visual change
+npm run build:docs     # build dist/ and update only homepage-owned files in ../docs/
+npm run preview        # serve dist/ at 127.0.0.1:5191
 ```
 
-Browser checks and asset generation use the pinned Playwright. They prefer its Chromium, fall back to an installed Chrome, or honor `BROWSER_CHANNEL`. Nothing here deploys.
+`npm run build` alone creates the portable `dist/` folder. Asset URLs are relative; the canonical URL, social metadata and external destinations refer to the public site and repository. No app publisher is needed. The image generator and browser checks use Playwright. Set `XRB_TEST_BROWSER` to a Chrome executable to select it explicitly, or install the pinned Chromium with `npx playwright install chromium`.
 
-## How it reaches the site
+## Publishing
 
-Pages serves the committed `docs/` tree directly from `main`. Run `npm run build:docs` after changing the landing, then commit both the source and generated `docs/` output. `site/landing-output.json` records exactly which paths belong to the landing; the update script may replace only those files and refuses publication-owned roots or unowned collisions. The landing-check workflow verifies the committed output but does not deploy it. Route-only publish and unpublish commits therefore trigger Pages directly without rebuilding the landing or starting a custom deployment workflow.
+Commit the source, `landing-output.json` and generated `docs/` changes together. GitHub Pages serves `main`'s `docs/` directly. `scripts/site.mjs` at the repository root removes obsolete homepage files listed in the previous manifest and refuses unowned collisions. Never put `CNAME`, `.nojekyll`, `.well-known/`, `.xrb-publications.json`, `apps/` or `uikit/` in homepage output. App publications can still change independently.
 
-## Assets and licenses
+CI builds the page, runs `npm test` and `npm run test:browser` against `dist/`, verifies the publication checks in `scripts/`, and checks that regeneration leaves the committed output unchanged. After Pages deploys, open `/`, follow `#examples` and `#guides`, expand both questions, and check `/apps/`, `/apps/ui-kit/` and `/uikit/` on the same domain.
 
-`src/assets/model-license.txt` records sources, revisions, hashes, authors, licenses and material changes; its built copy and the fonts' full notices ship with the output. The eyewear is illustrative, not an XR Build hardware product. Attribution is in the accessible document.
+## Artwork and type
+
+- `start/mark.svg` supplies the XR favicon family. The monitor, cube, cloud and arrow are original line drawings.
+- `public/assets/landing/launcher.png` and `ui-kit.png` are XR Build’s own icons, copied from the launcher and UI Kit publications. These are independent copies so rebuilding the homepage never reads or writes an app's files.
+- Space Grotesk (Google Fonts revision `00a38a53f92aef923b9353f40128e8f4552ddae4`) and Archivo Black (`94a7d81318e438525a5285e07ab72c050fdfeb44`) ship locally under the SIL Open Font License 1.1. Full notices are beside the fonts in `public/assets/landing/fonts/OFL.txt` and `archivo-black-OFL.txt` and travel with the build.
