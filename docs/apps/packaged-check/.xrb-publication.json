@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "id": "55ae5bbe-5c2e-4c82-a30d-0cee4040905e",
+  "slug": "packaged-check",
+  "contentHash": "785607da6ca886526b9e695ef04b323766f744719862b259b1c27d8a664d7d72",
+  "indexHash": "1994bab6800b66fda5438b3e57c1f037acc3dc6b83f22777151222eb0901df0f",
+  "publishedMs": 1798485504454,
+  "releaseId": "my7nu0je-785607da6ca8",
+  "card": {
+    "name": "Packaged Check",
+    "description": "",
+    "icon": {
+      "default": true,
+      "color": "blue",
+      "shape": "sphere",
+      "model": true
+    }
+  }
+}
