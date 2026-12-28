@@ -1,1 +1,0 @@
-import{i as e}from"./assets/icon-theme-CrJFz7Fj.js";import{M as r,K as o,x as s}from"./assets/three.core-DVz1l2Rj.js";function c(){return new r(new o(1,64,32),new s({color:e.icon,metalness:.1,roughness:.35}))}export{c as default};

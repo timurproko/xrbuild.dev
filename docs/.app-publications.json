@@ -47,25 +47,6 @@
       "contentHash": "f04d325a561b95bfc187969c45c0c1fa96ed375747a5a84c964b82a484e5cd73",
       "indexHash": "91a77b83adb6d0a2755ac9067da12f1ff226f1aa3b0596196d2a7c1e79158cd9",
       "publishedMs": 1793701248792
-    },
-    {
-      "id": "e74c8f29-d976-4848-854a-b2566604ec56",
-      "slug": "xrb-packaged-check",
-      "contentHash": "ec70a3202285b7b023d372e36a09921020ecfe0ab17025115a3e0dc85bca7938",
-      "indexHash": "30bbc95884fc287fa9daaf3335d2910e45318e325fbcc479af35251afda8c7b2",
-      "publishedMs": 1798482780724,
-      "releaseId": "my7m7mlv-ec70a3202285",
-      "version": "0.1.0",
-      "card": {
-        "name": "XRB Packaged Check",
-        "description": "",
-        "icon": {
-          "default": true,
-          "color": "blue",
-          "shape": "sphere",
-          "model": true
-        }
-      }
     }
   ]
 }

@@ -1,4 +1,0 @@
-@webxr-input-profiles/assets 1.0.20
-https://github.com/immersive-web/webxr-input-profiles
-Licence: MIT (see LICENSE.md)
-Included unmodified, byte for byte as published.

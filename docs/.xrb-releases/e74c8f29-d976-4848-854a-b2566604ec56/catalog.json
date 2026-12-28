@@ -11,8 +11,5 @@
       "slug": "xrb-packaged-check"
     }
   ],
-  "requested": {
-    "releaseId": "my7m7mlv-ec70a3202285",
-    "at": 1798482780724
-  }
+  "requested": null
 }

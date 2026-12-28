@@ -1,4 +1,0 @@
-Three.js example font r170
-https://threejs.org/
-Licence: LicenseRef-MgOpen-Font (see LICENSE)
-Included unmodified, byte for byte as published.
