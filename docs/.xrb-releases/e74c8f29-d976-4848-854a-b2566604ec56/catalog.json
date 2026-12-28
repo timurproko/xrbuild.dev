@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "publicationId": "e74c8f29-d976-4848-854a-b2566604ec56",
+  "releases": [
+    {
+      "releaseId": "my7m7mlv-ec70a3202285",
+      "version": "0.1.0",
+      "contentHash": "ec70a3202285b7b023d372e36a09921020ecfe0ab17025115a3e0dc85bca7938",
+      "indexHash": "30bbc95884fc287fa9daaf3335d2910e45318e325fbcc479af35251afda8c7b2",
+      "createdMs": 1798482780456,
+      "slug": "xrb-packaged-check"
+    }
+  ],
+  "requested": {
+    "releaseId": "my7m7mlv-ec70a3202285",
+    "at": 1798482780724
+  }
+}

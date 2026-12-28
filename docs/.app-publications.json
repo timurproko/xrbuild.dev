@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "publications": [
+    {
+      "id": "31cb8491-7206-40eb-84b7-76cc72bd8ea4",
+      "slug": "",
+      "contentHash": "57116437f2416b013a0bf2566d86344a2bca087c7129a35d6ac3c10f6c11570b",
+      "indexHash": "154fb40a16fe1586726cc99f1ed6299e0d40224c69158af61b9ff52cad9bba90",
+      "publishedMs": 1793701209380,
+      "files": [
+        "assets/icon-D8iRc_Xz.png",
+        "assets/main-DcWf6Bnu.js",
+        "assets/main-lNZK7sxZ.css",
+        "assets/three.module-CqA4ysDp.js",
+        "assets/trackball-Bjeq5F6J.js",
+        "icon.js",
+        "icon.png",
+        "index.html",
+        "manifest.webmanifest",
+        "return-overlay.js",
+        "xrb-app-icon.png",
+        ".xrb-publication.json"
+      ]
+    },
+    {
+      "id": "bc7aeb26-ae20-492e-a5c7-f0d0cd95445e",
+      "slug": "ui-kit",
+      "contentHash": "f04d325a561b95bfc187969c45c0c1fa96ed375747a5a84c964b82a484e5cd73",
+      "indexHash": "91a77b83adb6d0a2755ac9067da12f1ff226f1aa3b0596196d2a7c1e79158cd9",
+      "publishedMs": 1793701248792
+    },
+    {
+      "id": "e74c8f29-d976-4848-854a-b2566604ec56",
+      "slug": "xrb-packaged-check",
+      "contentHash": "ec70a3202285b7b023d372e36a09921020ecfe0ab17025115a3e0dc85bca7938",
+      "indexHash": "30bbc95884fc287fa9daaf3335d2910e45318e325fbcc479af35251afda8c7b2",
+      "publishedMs": 1798482780724,
+      "releaseId": "my7m7mlv-ec70a3202285",
+      "version": "0.1.0",
+      "card": {
+        "name": "XRB Packaged Check",
+        "description": "",
+        "icon": {
+          "default": true,
+          "color": "blue",
+          "shape": "sphere",
+          "model": true
+        }
+      }
+    }
+  ]
+}

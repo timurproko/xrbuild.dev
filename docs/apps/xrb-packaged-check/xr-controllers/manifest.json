@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "meta-quest-touch-plus",
+      "path": "dist/profiles/meta-quest-touch-plus",
+      "fallbacks": [
+        "oculus-touch-v3",
+        "oculus-touch",
+        "generic-trigger-squeeze-thumbstick"
+      ],
+      "hands": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "id": "meta-quest-touch-pro",
+      "path": "dist/profiles/meta-quest-touch-pro",
+      "fallbacks": [
+        "oculus-touch-v2",
+        "oculus-touch",
+        "generic-trigger-squeeze-thumbstick"
+      ],
+      "hands": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "id": "oculus-touch-v3",
+      "path": "dist/profiles/oculus-touch-v3",
+      "fallbacks": [
+        "oculus-touch-v2",
+        "oculus-touch",
+        "generic-trigger-squeeze-thumbstick"
+      ],
+      "hands": [
+        "left",
+        "right"
+      ]
+    }
+  ]
+}
