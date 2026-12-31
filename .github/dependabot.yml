@@ -1,0 +1,39 @@
+version: 2
+
+# One grouped pull request a month per ecosystem for version updates, and one
+# grouped pull request for security updates. No ignore list: every update is
+# offered, so a newer version carries the fixes of an older one and closes it.
+updates:
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+    labels: []
+    groups:
+      site-npm-version:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      site-npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore
+    labels: []
+    groups:
+      actions-version:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
